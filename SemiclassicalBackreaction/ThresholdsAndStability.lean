@@ -121,4 +121,33 @@ theorem benchmark_subcurvature_ordering :
     (1 : Nat) * 2 < 1 * 44 ∧ (1 : Nat) * 1 < 2 * 2 * 3 := by
   decide
 
+/-- Proper-clearance dichotomy between transparent gravitational repulsion (Model I) and direct
+    flux reflection (Model III-1), using `(Delta s / l_P)^2 = 16 * C_eff / Lam`:
+    - At `Lam_bounce = 1/2`, `(Delta s_bounce / l_P)^2 = 32 * C_eff`, which exceeds `1` iff
+      `1 < 32 * C_eff` (controlled large-`N` species limit).
+    - At `Lam_crit^{refl,1}(delta) = delta / (4 * (1 + delta))`,
+      `delta * (Delta s_crit / l_P)^2 = 64 * (1 + delta) * C_eff`, which exceeds `delta` iff
+      `delta < 64 * (1 + delta) * C_eff` (satisfied at `N = 1` for light envelopes). -/
+theorem super_planckian_clearance_dichotomy
+    {R_ty : Type} [CommRing R_ty] [LE R_ty] [LT R_ty]
+    [Std.LawfulOrderLT R_ty] [Std.IsLinearOrder R_ty] [OrderedRing R_ty]
+    (C_eff delta : R_ty) :
+    (1 < 32 * C_eff ↔ 0 < 32 * C_eff - 1) ∧
+      (delta < 64 * (1 + delta) * C_eff ↔ 0 < 64 * (1 + delta) * C_eff - delta) := by
+  refine ⟨?_, ?_⟩
+  · constructor <;> intro h <;> grind
+  · constructor <;> intro h <;> grind
+
+/-- Quantitative Planck-clearance certificate for single-copy 4D Standard Model luminosity
+    (`C_SM = 283 / 10^6`):
+    1. Transparent Model I bounce at `N = 1` has `32 * C_SM = 9056 / 10^6 < 1` (sub-Planckian gap,
+       whereas `N >= 111` SM copies gives `32 * 111 * 283 = 1005216 > 10^6`, super-Planckian).
+    2. Reflecting Model III-1 threshold at `N = 1` (`C_SM = 283 / 10^6`) and light envelope
+       `delta = 10^-4` gives `(Delta s_crit / l_P)^2 > 181 > 13^2` (`Delta s_crit > 13 * l_P`). -/
+theorem single_sm_vs_large_n_clearance_bounds :
+    (32 : Nat) * 283 < 1000000 ∧
+      (1000000 : Nat) < 32 * 111 * 283 ∧
+      (13 * 13 : Nat) * 1000000 < 64 * 10001 * 283 := by
+  decide
+
 end SemiclassicalBackreaction

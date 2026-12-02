@@ -87,4 +87,34 @@ theorem transparent_contact_cancellation
       m * (4 * R * R * R * du + 2 * R * (M_p + M_m) + m * m + 4 * R * R * R * P_p) := by
   grind
 
+/-- Self-contained causal DTR pre-horizon stopping positivity:
+    when an infalling dust shell (`beta_mid > beta_p_in`, `b_plus = beta_p_in + u_in > 0`) at
+    `R > 2 * M_0` (`s_p = sqrt(f_+) > 0`) absorbs an outgoing null pulse that brings it to
+    instantaneous rest (`u_out = 0`), DTR invariance `s_1 * b_plus = s_p * (beta_mid + u_in)`
+    enforces `s_1 > s_p > 0`, `f_1 > f_+` (hence `M_1 < M_0`, strictly sub-horizon), and
+    strictly positive post-collision rest mass `m_0 = R * (s_1 - s_p) > 0`. -/
+theorem causal_dtr_stopping_positivity
+    {R_ty : Type} [CommRing R_ty] [LE R_ty] [LT R_ty]
+    [Std.LawfulOrderLT R_ty] [Std.IsLinearOrder R_ty] [OrderedRing R_ty]
+    (R beta_mid beta_p_in u_in s_1 s_p : R_ty)
+    (hR : 0 < R)
+    (hs_p : 0 < s_p)
+    (hb_plus : 0 < beta_p_in + u_in)
+    (h_in_mass : beta_p_in < beta_mid)
+    (h_dtr : s_1 * (beta_p_in + u_in) = s_p * (beta_mid + u_in)) :
+    s_p < s_1 ∧ s_p * s_p < s_1 * s_1 ∧ 0 < R * (s_1 - s_p) := by
+  have hdiff_in : 0 < beta_mid - beta_p_in := by grind
+  have hrhs_diff : (s_1 - s_p) * (beta_p_in + u_in) = s_p * (beta_mid - beta_p_in) := by grind
+  have hrhs_pos : 0 < s_p * (beta_mid - beta_p_in) := OrderedRing.mul_pos hs_p hdiff_in
+  have hs_diff : 0 < s_1 - s_p := by
+    by_cases hnp : s_1 - s_p ≤ 0
+    · have hp := OrderedRing.mul_nonneg (show 0 ≤ s_p - s_1 by grind) (show 0 ≤ beta_p_in + u_in by grind)
+      grind
+    · grind
+  have hs_sum : 0 < s_1 + s_p := by grind
+  have hsq_diff : s_1 * s_1 - s_p * s_p = (s_1 - s_p) * (s_1 + s_p) := by grind
+  have hsq_pos : 0 < (s_1 - s_p) * (s_1 + s_p) := OrderedRing.mul_pos hs_diff hs_sum
+  have hm0_pos : 0 < R * (s_1 - s_p) := OrderedRing.mul_pos hR hs_diff
+  refine ⟨by grind, by grind, hm0_pos⟩
+
 end SemiclassicalBackreaction

@@ -7,6 +7,7 @@ open SemiclassicalBackreaction
 #print axioms kodama_normal_acceleration_jump
 #print axioms double_null_flux_anomaly_cancellation
 #print axioms transparent_contact_cancellation
+#print axioms causal_dtr_stopping_positivity
 #print axioms planar_linear_invariant_and_gap
 #print axioms planar_ode_exact_solution
 #print axioms quantum_bounce_regime
@@ -20,3 +21,5 @@ open SemiclassicalBackreaction
 #print axioms boulware_onesided_anti_damped_node
 #print axioms boulware_twosided_always_unstable
 #print axioms benchmark_subcurvature_ordering
+#print axioms super_planckian_clearance_dichotomy
+#print axioms single_sm_vs_large_n_clearance_bounds

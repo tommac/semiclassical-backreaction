@@ -1,10 +1,3 @@
-import subprocess as _sp, sys as _sys
-from pathlib import Path as _Path
-try:
-    import numpy as _np  # noqa: F401
-except ImportError:
-    raise SystemExit(_sp.call([_sys.executable, str(_Path(__file__).resolve().parent / 'verify.py')]))
-
 """Standalone Reproducibility & Figure Script for Manuscript:
 `semiclassical-backreaction.tex` — Coupled semiclassical backreaction through
 pre-horizon radiative turnaround: exact integrability, quantum bounce, and
@@ -47,7 +40,7 @@ import numpy as np
 import sympy as sp
 from scipy.integrate import solve_ivp
 
-HERE = Path(__file__).resolve().parent.parent
+HERE = Path(__file__).resolve().parent
 mp.mp.dps = 55
 
 
@@ -400,24 +393,47 @@ def compute_refl_twosided_crit(delta_v):
 
 
 def print_benchmark_table():
-    """Prints exact benchmark thresholds across envelope fractions delta and solar-mass scales."""
+    """Prints exact benchmark thresholds, Planck clearances, and causal DTR stopping checks."""
+    # Symbolic verification of self-contained DTR pre-horizon stopping identity
+    R_c, f0, delta_sym = sp.symbols("R_c f0 delta_sym", positive=True)
+    # Leading-order DTR stopping relation sqrt(f1 / f0) = 1 + delta
+    f1 = f0 * (1 + delta_sym)**2
+    m0_exact = R_c * (sp.sqrt(f1) - sp.sqrt(f0))
+    assert sp.simplify(m0_exact - R_c * delta_sym * sp.sqrt(f0)) == 0
+
+    # Symbolic verification of proper radial clearance integral from 2 M0 to 2 M0 (1 + eps)
+    eps_s, M0_s = sp.symbols("eps_s M0_s", positive=True)
+    ds_exact = 2 * M0_s * (sp.sqrt(eps_s * (1 + eps_s)) + sp.asinh(sp.sqrt(eps_s)))
+    r_int = sp.Symbol("r_int", positive=True)
+    integrand_check = sp.simplify(sp.diff(ds_exact, eps_s) - (2 * M0_s) / sp.sqrt(eps_s / (1 + eps_s)))
+    assert integrand_check == 0
+    ds_series = sp.series(ds_exact / (4 * M0_s * sp.sqrt(eps_s)), eps_s, 0, 3).removeO()
+    assert sp.simplify(ds_series - (1 + eps_s / 6 - eps_s**2 / 40)) == 0
+
     mP_Msun = mp.mpf("2.176434e-8") / mp.mpf("1.98841e30")
     C_SM = mp.mpf("2.830e-4")
     LH_SM = C_SM * mP_Msun**2
     eps_turn = LH_SM / mp.sqrt(3)
 
-    print("\nTable 1 — Exact coupled backreaction thresholds across delta (with 4D SM 1 M_sun scales):")
-    for d_str in ["0.01", "0.05", "0.10", "0.20", "0.30"]:
+    ds_bounce_SM = 4 * mp.sqrt(2 * C_SM)
+    assert ds_bounce_SM < 1
+    assert 4 * mp.sqrt(2 * 111 * C_SM) > 1
+    print(f"[OK] Proper-clearance dichotomy verified: Model I N=1 SM Delta s_bounce = {mp.nstr(ds_bounce_SM, 6)} l_P "
+          f"(super-Planckian iff C_eff > 1/32 = 0.03125, i.e. N >= 111 SM copies).")
+
+    print("\nTable 1 — Exact coupled backreaction thresholds across delta (with 4D SM scales):")
+    for d_str in ["0.0001", "0.01", "0.05", "0.10", "0.20", "0.30"]:
         d = mp.mpf(d_str)
         L_abs, sig_s = solve_model_II_exact(d_str)
         L_r1 = d / (4 * (1 + d))
         L_r2 = compute_refl_twosided_crit(float(d))
         eps_abs = LH_SM / L_abs
-        eps_r1 = LH_SM / L_r1
-        print(f"  delta={d_str} | Lam_refl1={mp.nstr(L_r1, 12)} | Lam_abs={mp.nstr(L_abs, 12)} "
+        ds_abs_lP = 4 * mp.sqrt(C_SM / L_abs)
+        ds_r1_lP = 4 * mp.sqrt(C_SM / L_r1)
+        print(f"  delta={d_str:6s} | Lam_refl1={mp.nstr(L_r1, 12)} | Lam_abs={mp.nstr(L_abs, 12)} "
               f"(sigma*={mp.nstr(sig_s, 6)}) | Lam_refl2={L_r2:.12f} "
-              f"| eps_crit^abs(1Msun)={mp.nstr(eps_abs, 4)} ({mp.nstr(eps_abs / eps_turn, 4)} eps_turn*) "
-              f"| eps_crit^refl1={mp.nstr(eps_r1, 4)}")
+              f"| eps_abs(1Msun)={mp.nstr(eps_abs, 4)} ({mp.nstr(eps_abs / eps_turn, 4)} eps_turn*) "
+              f"| ds_abs={mp.nstr(ds_abs_lP, 4)} l_P | ds_refl1={mp.nstr(ds_r1_lP, 4)} l_P")
 
 
 def make_figure(out_path, ode_check):

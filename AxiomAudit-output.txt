@@ -7,6 +7,7 @@
  Classical.choice,
  Quot.sound]
 'SemiclassicalBackreaction.transparent_contact_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.causal_dtr_stopping_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SemiclassicalBackreaction.planar_linear_invariant_and_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SemiclassicalBackreaction.planar_ode_exact_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SemiclassicalBackreaction.quantum_bounce_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,3 +25,7 @@
  Quot.sound]
 'SemiclassicalBackreaction.boulware_twosided_always_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SemiclassicalBackreaction.benchmark_subcurvature_ordering' does not depend on any axioms
+'SemiclassicalBackreaction.super_planckian_clearance_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SemiclassicalBackreaction.single_sm_vs_large_n_clearance_bounds' does not depend on any axioms
