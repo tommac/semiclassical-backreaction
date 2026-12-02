@@ -1,0 +1,16 @@
+$ python3 anc/verify.py
+[OK] semiclassical-backreaction stdlib verification passed: stress_ceiling=0.02476441 < 0.025.
+
+$ python3 anc/check_semiclassical_backreaction.py
+[OK] Symbolic 4D Kodama-Israel master system and curved-space Fulling-Davies mirror laws verified.
+[OK] Model I closed-form solution, bounce floor (sqrt(2)+1)sqrt(L_H), and eps_esc/(4 L_H^2)=1.001217 verified.
+[OK] Model II closed-form separatrix verified (delta=0.1: 0.03041293128663025, |ODE diff|=7.97e-14, lim Lambda_crit/delta=0.313750243728994).
+[OK] Model III Riccati threshold delta/[4(1+delta)] and Doppler anti-damping instability verified.
+
+Table 1 — Exact coupled backreaction thresholds across delta (with 4D SM 1 M_sun scales):
+  delta=0.01 | Lam_refl1=0.00247524752475 | Lam_abs=0.00312688611042 (sigma*=3.79573) | Lam_refl2=0.084146183721 | eps_crit^abs(1Msun)=1.084e-77 (553.9 eps_turn*) | eps_crit^refl1=1.37e-77
+  delta=0.05 | Lam_refl1=0.0119047619048 | Lam_abs=0.0154337417204 (sigma*=3.04309) | Lam_refl2=0.087423409664 | eps_crit^abs(1Msun)=2.197e-78 (112.2 eps_turn*) | eps_crit^refl1=2.848e-78
+  delta=0.10 | Lam_refl1=0.0227272727273 | Lam_abs=0.0304129312866 (sigma*=2.76108) | Lam_refl2=0.091388297817 | eps_crit^abs(1Msun)=1.115e-78 (56.95 eps_turn*) | eps_crit^refl1=1.492e-78
+  delta=0.20 | Lam_refl1=0.0416666666667 | Lam_abs=0.0592686109646 (sigma*=2.54228) | Lam_refl2=0.098901098707 | eps_crit^abs(1Msun)=5.721e-79 (29.22 eps_turn*) | eps_crit^refl1=8.137e-79
+  delta=0.30 | Lam_refl1=0.0576923076923 | Lam_abs=0.0869826472098 (sigma*=2.46597) | Lam_refl2=0.105889724311 | eps_crit^abs(1Msun)=3.898e-79 (19.91 eps_turn*) | eps_crit^refl1=5.877e-79
+[OK] Saved figure to semiclassical-backreaction-figure.pdf

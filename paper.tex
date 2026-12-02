@@ -1,0 +1,196 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.88in,top=0.78in,bottom=0.80in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Coupled semiclassical backreaction through pre-horizon radiative turnaround},
+  pdfauthor={Tom Maciejewski}
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\mP}{m_{\rm P}}
+\newcommand{\lP}{\ell_{\rm P}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Coupled semiclassical backreaction through\\[3pt]
+pre-horizon radiative turnaround\par}
+\vspace{7pt}
+{\large Tom Maciejewski\par}
+\vspace{4pt}
+{\normalsize 1 December 2026}
+\end{center}
+
+\textbf{Abstract.}
+In causal two-shell radiative collapse obeying the dominant energy condition, an outgoing radiation pulse emitted strictly before any trapped surface forms can bring an outer pressureless dust shell to instantaneous rest at \(R_{\rm col}=2M_0(1+\epsilon)>2M_0\). On a fixed classical background, the stopped shell subsequently crosses \(R=2M_0\) with proper radial speed \(w_{\rm cross}=\sqrt{\epsilon}\to 0\), driving renormalized four-dimensional Standard Model vacuum stresses past classical horizon curvature before horizon formation and without bound at horizon crossing. Here we solve the coupled semiclassical Einstein and Israel junction equations after turnaround across three canonical field--shell couplings, without Vaidya or zero-redshift restrictions on the master geometry. First, for a transparent dust shell in a Kruskal-regular Unruh--Vaidya flux (\(L_H=\mathcal C\mP^2/M_0^2\)), active gravitational repulsion from negative radial vacuum pressure makes the nonlinear turnaround system exactly integrable in elementary form: for \(\Lambda\equiv L_H/\epsilon>1/2\), the shell undergoes a transient quantum gravitational bounce before recapture and satisfies a universal horizon-crossing speed floor \(w_{\rm cross}(\epsilon)\ge(\sqrt{2}+1)\sqrt{L_H}\), capping horizon-crossing vacuum energy density below \((3-2\sqrt{2})/(4\sqrt{3})\simeq 2.48\%\) of classical horizon curvature for all \(\epsilon>4L_H^2\). Second, for an absorbing dust shell exchanging momentum with exterior negative-energy flux, Bernoulli--linear integration yields an exact apparent-horizon avoidance threshold \(\Lambda_{\rm crit}^{\rm abs}(\delta)\simeq 0.30413\,\delta\) (at \(\delta=0.1\)), above which the outer shell reverses infall and sheds its rest mass before an outer horizon forms. Third, for an order-reduced reflecting shell, a decoupled Riccati equation yields the exact rational threshold \(\Lambda_{\rm crit}^{\rm refl}(\delta)=\delta/[4(1+\delta)]\) and proves that incoming-vacuum Doppler asymmetry injects strict negative damping, rendering every quasi-static Boulware-supported thin-shell equilibrium dynamically unstable.
+
+\section{Introduction: the post-turnaround backreaction problem}
+In a companion paper \cite{twoshell}, extending the single-shell horizon-crossing speed floor \cite{speedfloor}, we proved that two concentric pressureless dust shells (\(p=0\)) falling from rest at infinity around flat space can bring the outer layer of post-collision rest mass \(m_0=2\delta M_0\sqrt{\epsilon}+O(\epsilon^{3/2})\) to complete rest (\(\dot R=0\)) at \(R_{\rm col}=2M_0(1+\epsilon)>2M_0\), strictly before any horizon or trapped surface exists in the causal past (\(2M_1<2M_0<R_{\rm emit}<R_{\rm col}\), \(0<\delta<1/3\)). On a fixed Schwarzschild background (\(G=c=1\)), the stopped shell takes a macroscopic, \(\epsilon\)-independent exterior advanced time \(\Delta v_{\rm ext}=4M_0\ln 2\) to fall across \(R=2M_0\) at speed \(w_{\rm cross}=\sqrt{\epsilon}+O(\epsilon^{3/2})\to 0\). Consequently, even for transparent four-dimensional Standard Model fields (\(L_H=\mathcal C\mP^2/M_0^2\), \(\mathcal C_{\rm SM}=2.830\times 10^{-4}\) \cite{page76,elster,candelas}), the comoving vacuum stress \(8\pi|\rho_{\rm vac}|\) reaches the classical horizon Kretschmann scale \(\mathcal K_H^{1/2}=\sqrt{3}/(2M_0^2)\) at \(R_{\rm col}>2M_0\) when \(\epsilon=\epsilon_{\rm turn}^*\equiv(\mathcal C/\sqrt{3})(\mP/M_0)^2\) (\(\Lambda\equiv L_H/\epsilon=\sqrt{3}\)) and diverges as \(1/\epsilon\) at \(R=2M_0\) \cite{blsv,pp,cuwy,bbcg}.
+
+Once \(\Lambda=L_H/\epsilon\) ceases to be negligible, the fixed-background approximation fails and \(G_{ab}=8\pi\langle T_{ab}\rangle_{\rm ren}\) must be solved self-consistently with Israel's junction conditions \cite{israel,bi,poisson,kodama}. Does coupled semiclassical backreaction prevent outer apparent-horizon formation, or does it regulate \(w_{\rm cross}(\epsilon)\) away from zero and restore horizon regularity? Below we prove that all three canonical couplings---transparent, absorbing, and reflecting---admit exact analytical reductions with sharp, sub-curvature thresholds (\(\Lambda<\sqrt{3}\)).
+
+\begin{center}
+\includegraphics[width=0.99\linewidth]{semiclassical-backreaction-figure.pdf}
+
+\vspace{3pt}
+\parbox{0.96\linewidth}{\small\textbf{Figure 1.} \textbf{A.} Normalized horizon-crossing speed \(w_{\rm cross}/\sqrt{L_H}\) for a transparent dust shell in coupled Unruh--Vaidya backreaction (Model~I, solid curve and non-rescaled Radau ODE points at \(L_H=10^{-6}\)) versus fixed-background collapse (\(\Lambda^{-1/2}\to 0\), dashed). Backreaction reverses initial acceleration above \(\Lambda=1/2\) and enforces the global floor \(w_{\min}=(\sqrt{2}+1)\sqrt{L_H}\). \textbf{B.} Exact dynamical thresholds \(\Lambda=L_H/\epsilon\) across envelope parameter \(\delta\in(0,1/3)\) for one-sided reflecting (Model~III-1), absorbing/evaporating (Model~II), two-sided reflecting (Model~III-2), and transparent bounce (Model~I) dynamics, all lying strictly below the pre-horizon curvature scale \(\Lambda_{\rm curv}^*=\sqrt{3}\).}
+\end{center}
+
+\section{Exact covariant four-dimensional Kodama--Israel master system}
+Write the general spherically symmetric geometry on either side \(\mathcal M_\pm\) of the thin shell \(\Sigma\) in ingoing coordinates \cite{kodama,bardeen81}
+\begin{equation}
+ \dd s_\pm^2 = -e^{2\psi_\pm(v_\pm,r)} f_\pm(v_\pm,r)\,\dd v_\pm^2 + 2 e^{\psi_\pm(v_\pm,r)}\dd v_\pm\,\dd r + r^2\dd\Omega^2,\qquad
+ f_\pm = 1 - \frac{2 m_{\rm MS}^\pm(v_\pm,r)}{r},
+ \label{eq:kodama}
+\end{equation}
+solving \(G_{ab}^\pm=8\pi\langle T_{ab}^\pm\rangle_{\rm ren}\) without assuming a Vaidya metric or \(\psi_\pm=0\). Along \(\Sigma\) with areal radius \(R(\tau)\), proper radial velocity \(u=\dot R=\dd R/\dd\tau\), rest mass \(m=4\pi R^2\sigma\), surface pressure \(p\), four-velocity \(u^a\), and outward unit normal \(n_\pm^a\) (\(u_a u^a=-1\), \(n_{\pm a}n_\pm^a=1\), \(u_a n_\pm^a=0\)), normalization fixes \(\dot v_\pm=e^{-\psi_\pm}/(\beta_\pm-u)\) and \(n_\pm^r=\beta_\pm\equiv\sqrt{f_\pm+u^2}>0\). Define the local comoving bulk radial pressure and outward energy flux on each face:
+\begin{equation}
+ p_r^\pm \equiv \langle T_{ab}^\pm\rangle_{\rm ren}\,n_\pm^a n_\pm^b,\qquad
+ q_{\rm out}^\pm \equiv -\langle T_{ab}^\pm\rangle_{\rm ren}\,u^a n_\pm^b,\qquad
+ \rho^\pm \equiv \langle T_{ab}^\pm\rangle_{\rm ren}\,u^a u^b.
+ \label{eq:proj}
+\end{equation}
+
+\textbf{Theorem 1 (Covariant Kodama--Israel backreaction equations).} \emph{For any smooth solutions of \(G_{ab}^\pm=8\pi\langle T_{ab}^\pm\rangle_{\rm ren}\) matched across a spherical shell of rest mass \(m=4\pi R^2\sigma\) and tangential pressure \(p\), all explicit factors of \(\psi_\pm\) and \(\partial_{v_\pm}\psi_\pm\) cancel identically, yielding the exact closed relations}
+\begin{equation}
+ K^{\tau\pm}_\tau = \frac{1}{\beta_\pm}\!\left(\frac{\dd u}{\dd\tau} + \frac{m_{\rm MS}^\pm}{R^2} + 4\pi R\,p_r^\pm\right),\qquad
+ \frac{\dd m_{\rm MS}^\pm}{\dd\tau} = -4\pi R^2\big(\beta_\pm q_{\rm out}^\pm + u\,p_r^\pm\big),
+ \label{eq:master1}
+\end{equation}
+\begin{equation}
+ \beta_- - \beta_+ = \frac{m}{R},\qquad
+ \frac{\dd m}{\dd\tau} + 8\pi R p\,u = -4\pi R^2\big(q_{\rm out}^+ - q_{\rm out}^-\big),
+ \label{eq:master2}
+\end{equation}
+\emph{and, for pressureless dust (\(p=0\)), the radial and normal accelerations (\(+\) on \(\mathcal M_+\), \(-\) on \(\mathcal M_-\))}
+\begin{equation}
+ \frac{\dd u}{\dd\tau} = -\frac{m_{\rm MS}^+ + m_{\rm MS}^-}{2 R^2} - \frac{m^2}{4 R^3} - 4\pi R\,p_r^+ - \frac{\beta_+}{\sigma}\big(p_r^+ - p_r^-\big),\qquad
+ a_\pm \equiv K^{\tau\pm}_\tau = \pm\frac{m}{2 R^2} - \frac{p_r^+ - p_r^-}{\sigma}.
+ \label{eq:master3}
+\end{equation}
+
+\textit{Proof.} From Eq.~\eqref{eq:kodama}, Einstein's equations give \(\partial_r\psi_\pm=4\pi r T_{rr}^\pm\), \(\partial_r m_{\rm MS}^\pm=-4\pi r^2 e^{-\psi_\pm}T_{vr}^\pm\), and \(\partial_v m_{\rm MS}^\pm=4\pi r e^{-\psi_\pm}[r T_{vv}^\pm + (r-2m_{\rm MS}^\pm)e^{\psi_\pm}T_{vr}^\pm]\). Direct substitution into \(K^{\tau\pm}_\tau=n_{\pm a}u^b\nabla_b u^a\) cancels \(\partial_v\psi_\pm\) and \(e^{\psi_\pm}\), leaving \(K^{\tau\pm}_\tau=\beta_\pm^{-1}(\dot u+m_{\rm MS}^\pm/R^2+4\pi R p_r^\pm)\) and \(\dot\beta_\pm=u K^{\tau\pm}_\tau+4\pi R q_{\rm out}^\pm\), whence \(\dot m_{\rm MS}^\pm\) follows by differentiating \(2m_{\rm MS}^\pm=R(1+u^2-\beta_\pm^2)\). Combining Israel's equations \([K^\theta_\theta]=-4\pi\sigma\) and \([K^\tau_\tau+K^\theta_\theta]=8\pi p\) with \(2(m_{\rm MS}^+-m_{\rm MS}^-)=m(\beta_-+\beta_+)\) yields Eqs.~\eqref{eq:master2}--\eqref{eq:master3} with \(a_\pm=\pm m/(2R^2)-(p_r^+-p_r^-)/\sigma\). \(\square\)
+
+\section{Model I: transparent shell, quantum bounce, and universal speed floor}
+In the two-shell setup \cite{twoshell}, the inner core (\(M_1=M_0[1-\delta(2+\delta)\epsilon+O(\epsilon^2)]\)) crosses \(r=2M_1\) at relativistic speed \(|u_{c1}|=O(1)\), establishing Kruskal-regular outgoing modes across the future horizon (\(T_{uu}=O(f_+^2)\), \(T_{uv}=O(f_+)\)) while fixing the four-dimensional ingoing negative-energy Hawking flux \(T_{vv}(2M_0)=-L_H/(16\pi M_0^2)\) \cite{dfu,cf77,candelas,elster,page76}. In double-null projections along \(\Sigma\), \(T_{uv}\) cancels identically from \(q_{\rm out}^+\), while \(T_{uu}/(\beta_++u)^2=O(\epsilon)\) and \(T_{uv}/f_+=O(1)\) are negligible against \(T_{vv}/(\beta_+-u)^2=O(\epsilon^{-1})\):
+\begin{equation}
+ p_r^+ = \rho^+ = -\frac{L_H}{4\pi R^2(\beta_+ - u)^2}\big[1+O(\epsilon)\big] < 0,\qquad
+ q_{\rm out}^+ = +\frac{L_H}{4\pi R^2(\beta_+ - u)^2}\big[1+O(\epsilon)\big] > 0.
+ \label{eq:unruh_proj}
+\end{equation}
+When the outer dust shell is transparent to the quantum field (\(\dot m=0,\ p=0\)), Eq.~\eqref{eq:master2} enforces \(q_{\rm out}^-=q_{\rm out}^+\) and \(p_r^-=p_r^+\). Although the \(1/\sigma\) contact term in Eq.~\eqref{eq:master3} vanishes identically, Einstein's active gravitational pressure term \(-4\pi R p_r^+ = +L_H/[R(\beta_+-u)^2] > 0\) survives independent of \(m_0\), opposing classical gravity:
+\begin{equation}
+ \frac{\dd R}{\dd\tau} = u,\qquad
+ \frac{\dd u}{\dd\tau} = -\frac{M_+}{R^2} + \frac{m_0\beta_+}{2R^2} + \frac{L_H(M_+)}{R(\beta_+ - u)^2},\qquad
+ \frac{\dd M_+}{\dd\tau} = -\frac{L_H(M_+)}{\beta_+ - u}.
+ \label{eq:model1_exact}
+\end{equation}
+
+\textbf{Theorem 2 (Exact integrability, quantum bounce, and universal horizon-crossing speed floor).} \emph{Rescale post-turnaround variables around \(R(0)=2M_0(1+\epsilon),\ u(0)=0,\ M_+(0)=M_0\) by \(R-2M_+=2M_0\epsilon F(T)\), \(u=-\sqrt{\epsilon}\,U(T)\), and \(\tau=4M_0\sqrt{\epsilon}\,T\), with backreaction parameter \(\Lambda\equiv L_H(M_0)/\epsilon>0\). As \(\epsilon\to 0^+\) at fixed \(\Lambda\) (valid for \(\epsilon\gg 4L_H^2\)):}
+\begin{enumerate}\setlength{\itemsep}{2pt}
+ \item \emph{The coupled nonlinear system}
+ \begin{equation}
+  \frac{\dd F}{\dd T} = -2U + \frac{4\Lambda}{\sqrt{F+U^2}+U},\qquad
+  \frac{\dd U}{\dd T} = 1 - \frac{2\Lambda}{\big(\sqrt{F+U^2}+U\big)^2},\qquad
+  F(0)=1,\quad U(0)=0,
+  \label{eq:planar1}
+ \end{equation}
+ \emph{satisfies the exact linear invariant \(\sqrt{F(T)+U(T)^2}+U(T)=1+T\) and integrates in closed form to}
+ \begin{equation}
+  F(T) = 1 + 4\Lambda T - T^2,\qquad
+  U(T) = T - \frac{2\Lambda T}{1+T},\qquad
+  v_+(T) = 4M_0\ln(1+T).
+  \label{eq:sol1}
+ \end{equation}
+ \item \emph{For \(\Lambda>1/2\) (\(\epsilon<2L_H=2\sqrt{3}\,\epsilon_{\rm turn}^*\)), initial acceleration reverses sign (\(\ddot R(0)>0\)): the shell bounces outward (\(U(T)<0\)) to a second turnaround at \(T_{\rm bounce}=2\Lambda-1\) with \(R_{\max}-2M_0=2M_0\epsilon[1-(2\Lambda-1)^2+4\Lambda(2\Lambda-1-\ln 2\Lambda)]\) and peak gap \(F(2\Lambda)=1+4\Lambda^2\), before gravitational recapture drives it across the shrinking apparent horizon \(F(T_{\rm AH})=0\) at \(T_{\rm AH}=2\Lambda+\sqrt{1+4\Lambda^2}\) and \(\Delta v_{\rm AH}=4M_0\ln(1+2\Lambda+\sqrt{1+4\Lambda^2})\).}
+ \item \emph{Across all \(\Lambda>0\) (\(\epsilon>\epsilon_{\rm esc}\)), the inward proper speed at apparent-horizon crossing obeys the sharp global lower bound}
+ \begin{equation}
+  w_{\rm cross}(\epsilon) = \sqrt{L_H}\,\frac{1 + 2\Lambda + \sqrt{1+4\Lambda^2}}{2\sqrt{\Lambda}}
+  \,\ge\, (\sqrt{2}+1)\sqrt{L_H} = (\sqrt{2}+1)\sqrt{\mathcal C}\,\frac{\mP}{M_0},
+  \label{eq:floor1}
+ \end{equation}
+ \emph{with equality uniquely at \(\Lambda=1/2\). Consequently, coupled backreaction caps the comoving vacuum stress at horizon crossing strictly below classical curvature for every \(\epsilon>\epsilon_{\rm esc}\), independent of \(M_0\), \(\hbar\), and \(\mathcal C\):}
+ \begin{equation}
+  \frac{8\pi G\,|\rho_{\rm vac}(2M_+)|}{\mathcal K_H^{1/2}}
+  \le \frac{3 - 2\sqrt{2}}{4\sqrt{3}} \simeq 0.024764 < \frac{1}{40}.
+  \label{eq:stresscap}
+ \end{equation}
+ \item \emph{In the full non-rescaled system~\eqref{eq:model1_exact}, the post-bounce asymptotic energy \(\beta_+\simeq\sqrt{\epsilon}+2L_H/\sqrt{\epsilon}\) exceeds unity when \(\epsilon\le\epsilon_{\rm esc}=4L_H^2[1+O(L_H\ln L_H^{-1})]\), ejecting the outer shell permanently to \(R\to\infty\).}
+\end{enumerate}
+
+\textit{Proof.} Writing \(B=\sqrt{F+U^2}\), \(2B\dot B=\dot F+2U\dot U=4\Lambda B/(B+U)^2\), so \(\dot B+\dot U=1\) and \(B+U=1+T\). Integrating \(\dot B=2\Lambda/(1+T)^2\) gives \(B=1+2\Lambda T/(1+T)\), \(U=T-2\Lambda T/(1+T)\), and \(F=(B+U)(B-U)=1+4\Lambda T-T^2\). At \(F(T_{\rm AH})=0\), \(B(T_{\rm AH})=U(T_{\rm AH})=(1+T_{\rm AH})/2\). Setting \(x=\sqrt{2\Lambda}>0\) and \(s=\sqrt{1+x^4}>0\), we have \((s+\sqrt{2}x)[(1+x^2+s)-x(2+\sqrt{2})]=(1-x)^2[(s+\sqrt{2}x)+(1+x)^2]\ge 0\), proving Eq.~\eqref{eq:floor1} with strict equality iff \(x=1\) (\(\Lambda=1/2\)). Substituting \(w_{\rm cross}\ge(\sqrt{2}+1)\sqrt{L_H}\) into \(|\rho_{\rm vac}(2M_+)|=L_H/(64\pi M_0^2 w_{\rm cross}^2)\) cancels \(L_H\) and yields Eq.~\eqref{eq:stresscap}. \(\square\)
+
+\begin{center}
+{\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(\delta\) & \(\Lambda_{\rm crit}^{\rm refl,1}(\delta)\) & \(\Lambda_{\rm crit}^{\rm abs}(\delta)\) & \(\sigma_*(\delta)\) & \(\Lambda_{\rm crit}^{\rm refl,2}(\delta)\) & \(\epsilon_{\rm crit}^{\rm abs}(1\,M_\odot)\) & \(\epsilon_{\rm crit}^{\rm abs}/\epsilon_{\rm turn}^*\)\\
+\midrule
+\(0.01\) & \(0.002475247525\) & \(0.003126886110\) & \(3.79573\) & \(0.084146183721\) & \(1.084\times 10^{-77}\) & \(553.9\)\\
+\(0.05\) & \(0.011904761905\) & \(0.015433741720\) & \(3.04309\) & \(0.087423409664\) & \(2.197\times 10^{-78}\) & \(112.2\)\\
+\(0.10\) & \(0.022727272727\) & \(0.030412931287\) & \(2.76108\) & \(0.091388297817\) & \(1.115\times 10^{-78}\) & \(56.95\)\\
+\(0.20\) & \(0.041666666667\) & \(0.059268610965\) & \(2.54228\) & \(0.098901098707\) & \(5.721\times 10^{-79}\) & \(29.22\)\\
+\(0.30\) & \(0.057692307692\) & \(0.086982647210\) & \(2.46597\) & \(0.105889724311\) & \(3.898\times 10^{-79}\) & \(19.91\)\\
+\bottomrule
+\end{tabular}}
+
+\vspace{3pt}
+\parbox{0.96\linewidth}{\small\textbf{Table 1.} Exact horizon-avoidance thresholds across \(\delta\in(0,1/3)\) (verified to \(<10^{-13}\) against adaptive ODE integration), with four-dimensional Standard Model stopping scales at \(1\,M_\odot\) (\(\epsilon_{\rm turn}^*=1.958\times 10^{-80}\)).}
+\end{center}
+
+\section{Models II and III: horizon-avoidance separatrices and Boulware instability}
+Whenever the shell is not transparent (\(p_r^+\ne p_r^-\)), \(\beta_+/\sigma=4\pi R^2\beta_+/m=O(M_0/\delta)\) cancels \(\sqrt{\epsilon}\) in Eq.~\eqref{eq:master3}, promoting the contact force to leading \(O(\Lambda/\delta)\) order and creating \(O(\delta)\) apparent-horizon avoidance thresholds.
+
+\textbf{Theorem 3 (Absorbing/evaporating dust shell separatrix---Model II).} \emph{If the outer \(p=0\) shell exchanges four-momentum directly with exterior ingoing negative-energy Hawking flux while enclosing constant \(M_-=M_1\) (\(q_{\rm out}^-=p_r^-=0\)), Eq.~\eqref{eq:master2} gives \(\dot m=-L_H/(\beta_+-u)^2<0\). Writing \(m=2M_0\sqrt{\epsilon}\,\mu\) (\(\mu(0)=\delta\)), \(\sigma\equiv\ln(\delta/\mu)\ge 0\), \(a\equiv\delta/(4\Lambda)\), and \(Z\equiv B_++U\), the rescaled dynamics \(\dd B_+/\dd\sigma=\delta e^{-\sigma}-U\), \(\dd U/\dd\sigma=2ae^{-\sigma}Z^2-\delta e^{-\sigma}-B_+\) decouples via the Bernoulli equation \(\dd Z/\dd\sigma=-Z+2ae^{-\sigma}Z^2\) into exact closed form:}
+\begin{equation}
+ Z(\sigma) = \frac{1}{(1-a)e^\sigma + a e^{-\sigma}},\qquad
+ B_+(\sigma) = e^\sigma\!\left[1 + \frac{\delta}{2}\big(1-e^{-2\sigma}\big) + \frac{\ln\!\big(1 - a + a e^{-2\sigma}\big)}{2a}\right].
+ \label{eq:model2_exact}
+\end{equation}
+\emph{An outer apparent horizon (\(2B_+(\sigma)-Z(\sigma)=0\)) forms if and only if \(\Lambda\le\Lambda_{\rm crit}^{\rm abs}(\delta)=\delta/(4a_*)\), where \((a_*,\sigma_*)\) is the unique root of \(B_+(\sigma_*)=\frac{1}{2}\sqrt{\delta/a_*}\) with \(e^{\sigma_*}=(\sqrt{a_*/\delta}+\sqrt{a_*/\delta-4a_*(1-a_*)})/[2(1-a_*)]\) (Table~1; as \(\delta\to 0^+\), \(\Lambda_{\rm crit}^{\rm abs}/\delta\to [4+2W_0(-2e^{-2})]^{-1}\simeq 0.313750243729\)). For \(\Lambda>\Lambda_{\rm crit}^{\rm abs}(\delta)\), the shell reverses infall and sheds its rest mass into an outgoing null shell before any outer horizon forms.}
+
+\textbf{Theorem 4 (Reflecting shell Riccati threshold and Doppler anti-damping instability---Model III).} \emph{For a perfectly reflecting shell in \(s\)-wave Polyakov theory on an exterior metric \(f_+(r)\), the exact curved-space surface flux and radial pressure along any trajectory \(R(\tau)\) are}
+\begin{equation}
+ 4\pi R^2 q_{\rm out}^+ = -\frac{\hbar}{12\pi}\,\frac{\dd a_+}{\dd\tau},\qquad
+ 4\pi R^2 p_r^+ = -\frac{\hbar}{12\pi}\,\frac{\dd a_+}{\dd\tau} - \frac{\hbar(f_+')^2}{96\pi(\beta_+-u)^2} + \frac{\hbar f_+'' u}{24\pi(\beta_+-u)}.
+ \label{eq:mirror_exact}
+\end{equation}
+\emph{Applying Parker--Simon / Flanagan--Wald order reduction \cite{ps93,fw96} to remove the Planck-scale third-derivative runaway (\(\tau_{\rm ALD}/\tau_{\rm dyn}=8\Lambda_{2\mathrm{D}}/\delta\)), a one-sided reflecting \(p=0\) shell (\(\mu\equiv\delta\), \(\dd T=(B_++U)^2\dd s\)) obeys \(\dd B_+/\dd s=-4\Lambda U/\delta\) and \(\dd U/\dd s=(B_++U)^2-4\Lambda(1+B_+/\delta)\), whose sum \(Z=B_++U\) satisfies the decoupled Riccati equation}
+\begin{equation}
+ \frac{\dd Z}{\dd s} = Z^2 - \frac{4\Lambda}{\delta}\,Z - 4\Lambda,\qquad Z(0)=1,
+ \label{eq:riccati}
+\end{equation}
+\emph{establishing the exact rational horizon-avoidance threshold \(\Lambda_{\rm crit}^{\rm refl,1}(\delta)=\delta/[4(1+\delta)]\) (and two-sided equilibrium \(\Lambda_{\rm eq}^{(2)}(\delta)=(1+\delta)^2/[4(\delta^2+3\delta+3)]\) around \(M_1\); Table~1). Linearizing around the static Boulware-supported equilibrium \((y,U)=(1,0)\) gives \(\delta\ddot y - 2\,\delta\dot y + \frac{1+2\delta}{(1+\delta)^2}\delta y = 0\): although static vacuum tension provides positive restoring stiffness, incoming-vacuum Doppler asymmetry \((\beta_+-\dot R)^{-2}\) injects strict negative damping (\(\operatorname{tr}J_1=2>0\), \(\det J_1=(1+2\delta)/(1+\delta)^2>0\), eigenvalues \(\frac{1}{1+\delta},\frac{1+2\delta}{1+\delta}>0\); and \(\operatorname{tr}J_2>0,\ \det J_2>0\) for all \(\delta>0\)), rendering every such static hovering equilibrium dynamically unstable \cite{abcg}.}
+
+\section{Discussion: single-pass regulation and subsequent evaporation}
+All four dynamical thresholds (\(\Lambda_{\rm crit}^{\rm refl,1}<\Lambda_{\rm crit}^{\rm abs}<\Lambda_{\rm crit}^{\rm refl,2}<\Lambda_{\rm bounce}=1/2<\Lambda_{\rm curv}^*=\sqrt{3}\)) occur before pre-horizon vacuum stress reaches classical horizon curvature; for \(N\gg 1/\mathcal C\) quantum species, \(\Delta s(\epsilon_{\rm bounce})=4\sqrt{2N\mathcal C}\,\lP\gg\lP\) keeps the entire bounce outside the Planck length. Physically, coupled backreaction resolves the fixed-background horizon-crossing divergence of \cite{twoshell}: for transparent fields (Model~I), negative radial vacuum pressure enforces \(w_{\rm cross}\ge(\sqrt{2}+1)\sqrt{L_H}\) and sub-curvature horizon stress (\(<2.48\%\)) for all \(\epsilon>4L_H^2\). Moreover, even when an outer shell bounces or evaporates above \(\Lambda_{\rm crit}\) in Models~II--III, the inner core of mass \(M_1=M_0[1-O(\epsilon)]\) has already crossed \(2M_1\) at \(|u_{c1}|=O(1)\), forming an interior horizon that subsequently evaporates smoothly over the Page lifetime \(v_{\rm evap}\simeq M_0^3/(3\mathcal C\mP^2)\) \cite{pp94,massar95}.
+
+{\sloppy\textbf{Reproducibility.} Zero-dependency Lean~4.35.0 formal proofs (library \texttt{Semiclassical\allowbreak Backreaction}, 18 theorems, verified with \texttt{leanchecker --fresh}) and 55-digit Python checks (\texttt{anc/check\_\allowbreak semiclassical\_\allowbreak backreaction.py}) are archived at \href{https://github.com/tommac/semiclassical-backreaction}{github.com/tommac/semiclassical-backreaction} (\href{https://doi.org/10.5281/zenodo.24734582}{doi:10.5281/zenodo.24734582}).\par}
+
+\begin{thebibliography}{23}\small\raggedright
+\bibitem{twoshell} T.\ Maciejewski, \emph{Arbitrarily slow horizon crossing and pre-horizon Planckian vacuum stress in causal two-shell collapse under the dominant energy condition} (2026), \href{https://doi.org/10.5281/zenodo.24726664}{doi:10.5281/zenodo.24726664}.
+\bibitem{speedfloor} T.\ Maciejewski, \emph{A minimum horizon-crossing speed for matter obeying an energy condition} (2026), \href{https://doi.org/10.5281/zenodo.24665441}{doi:10.5281/zenodo.24665441}.
+\bibitem{page76} D.\ N.\ Page, Phys.\ Rev.\ D \textbf{13}, 198 (1976).
+\bibitem{elster} T.\ Elster, Phys.\ Lett.\ A \textbf{94}, 205 (1983).
+\bibitem{candelas} P.\ Candelas, Phys.\ Rev.\ D \textbf{21}, 2185 (1980).
+\bibitem{blsv} C.\ Barcel\'o, S.\ Liberati, S.\ Sonego and M.\ Visser, Phys.\ Rev.\ D \textbf{77}, 044032 (2008). \href{https://arxiv.org/abs/0712.1130}{arXiv:0712.1130}.
+\bibitem{pp} A.\ Paranjape and T.\ Padmanabhan, Phys.\ Rev.\ D \textbf{80}, 044011 (2009). \href{https://arxiv.org/abs/0906.1768}{arXiv:0906.1768}.
+\bibitem{cuwy} P.\ Chen, W.\ G.\ Unruh, C.-H.\ Wu and D.-H.\ Yeom, Phys.\ Rev.\ D \textbf{97}, 064045 (2018).
+\bibitem{bbcg} C.\ Barcel\'o, V.\ Boyanov, R.\ Carballo-Rubio and L.\ J.\ Garay, Class.\ Quantum Grav.\ \textbf{36}, 165004 (2019). \href{https://arxiv.org/abs/1904.06558}{arXiv:1904.06558}.
+\bibitem{israel} W.\ Israel, Nuovo Cimento B \textbf{44}, 1 (1966).
+\bibitem{bi} C.\ Barrab\`es and W.\ Israel, Phys.\ Rev.\ D \textbf{43}, 1129 (1991).
+\bibitem{poisson} E.\ Poisson, \emph{A Relativist's Toolkit} (Cambridge University Press, 2004).
+\bibitem{kodama} H.\ Kodama, Prog.\ Theor.\ Phys.\ \textbf{63}, 1217 (1980).
+\bibitem{bardeen81} J.\ M.\ Bardeen, Phys.\ Rev.\ Lett.\ \textbf{46}, 382 (1981).
+\bibitem{dfu} P.\ C.\ W.\ Davies, S.\ A.\ Fulling and W.\ G.\ Unruh, Phys.\ Rev.\ D \textbf{13}, 2720 (1976).
+\bibitem{cf77} S.\ M.\ Christensen and S.\ A.\ Fulling, Phys.\ Rev.\ D \textbf{15}, 2088 (1977).
+\bibitem{ps93} L.\ Parker and J.\ Z.\ Simon, Phys.\ Rev.\ D \textbf{47}, 1339 (1993).
+\bibitem{fw96} \'E.\ \'E.\ Flanagan and R.\ M.\ Wald, Phys.\ Rev.\ D \textbf{54}, 6233 (1996). \href{https://arxiv.org/abs/gr-qc/9602052}{arXiv:gr-qc/9602052}.
+\bibitem{abcg} J.\ Arrechea, C.\ Barcel\'o, R.\ Carballo-Rubio and L.\ J.\ Garay, Sci.\ Rep.\ \textbf{12}, 15958 (2022). \href{https://arxiv.org/abs/2110.15808}{arXiv:2110.15808}.
+\bibitem{pp94} R.\ Parentani and T.\ Piran, Phys.\ Rev.\ Lett.\ \textbf{73}, 2805 (1994). \href{https://arxiv.org/abs/hep-th/9405007}{arXiv:hep-th/9405007}.
+\bibitem{massar95} S.\ Massar, Phys.\ Rev.\ D \textbf{52}, 5857 (1995). \href{https://arxiv.org/abs/gr-qc/9411039}{arXiv:gr-qc/9411039}.
+\end{thebibliography}
+\end{document}

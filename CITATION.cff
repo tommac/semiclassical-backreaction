@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Coupled semiclassical backreaction through pre-horizon radiative turnaround"
+version: "1.0.0"
+repository-code: "https://github.com/tommac/semiclassical-backreaction"
+license: CC-BY-4.0
+authors:
+  - family-names: "Maciejewski"
+    given-names: "Tom"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
+doi: "10.5281/zenodo.24734582"
+keywords:
+  - "semiclassical gravity"
+  - "gravitational collapse"
+  - "Hawking radiation"
+  - "quantum backreaction"
+  - "thin shells"
+  - "Lean 4"

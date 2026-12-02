@@ -1,0 +1,22 @@
+import SemiclassicalBackreaction
+
+open SemiclassicalBackreaction
+
+#print axioms israel_mass_jump_identity
+#print axioms kodama_israel_acceleration_identity
+#print axioms kodama_normal_acceleration_jump
+#print axioms double_null_flux_anomaly_cancellation
+#print axioms transparent_contact_cancellation
+#print axioms planar_linear_invariant_and_gap
+#print axioms planar_ode_exact_solution
+#print axioms quantum_bounce_regime
+#print axioms apparent_horizon_root_and_speed
+#print axioms universal_speed_floor_sum_of_squares
+#print axioms universal_speed_floor_strict
+#print axioms horizon_stress_ceiling_rational
+#print axioms absorbing_bernoulli_and_tangency
+#print axioms reflecting_riccati_decoupling
+#print axioms reflecting_threshold_trichotomy
+#print axioms boulware_onesided_anti_damped_node
+#print axioms boulware_twosided_always_unstable
+#print axioms benchmark_subcurvature_ordering

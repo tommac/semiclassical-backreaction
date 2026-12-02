@@ -1,0 +1,6 @@
+name = "SemiclassicalBackreaction"
+version = "0.1.0"
+defaultTargets = ["SemiclassicalBackreaction"]
+
+[[lean_lib]]
+name = "SemiclassicalBackreaction"

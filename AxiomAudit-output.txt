@@ -1,0 +1,26 @@
+'SemiclassicalBackreaction.israel_mass_jump_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.kodama_israel_acceleration_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SemiclassicalBackreaction.kodama_normal_acceleration_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.double_null_flux_anomaly_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SemiclassicalBackreaction.transparent_contact_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.planar_linear_invariant_and_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.planar_ode_exact_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.quantum_bounce_regime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.apparent_horizon_root_and_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.universal_speed_floor_sum_of_squares' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SemiclassicalBackreaction.universal_speed_floor_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.horizon_stress_ceiling_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.absorbing_bernoulli_and_tangency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.reflecting_riccati_decoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.reflecting_threshold_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.boulware_onesided_anti_damped_node' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SemiclassicalBackreaction.boulware_twosided_always_unstable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SemiclassicalBackreaction.benchmark_subcurvature_ordering' does not depend on any axioms
